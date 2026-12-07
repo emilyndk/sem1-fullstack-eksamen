@@ -51,5 +51,7 @@ export async function deleteCustomer(req, res) {
     throw new HTTPError(404, "Customer does not exist");
   }
 
-  return res.status(204).send();
+  return res.status(200).json({
+    message: "Customer was deleted",
+  });
 }
