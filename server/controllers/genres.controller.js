@@ -1,5 +1,5 @@
 import * as genresRepository from "../repositories/genres.repository.js";
-// import HTTPError from "../errorhandling/HTTPError.js";
+import HTTPError from "../errorhandling/HTTPError.js";
 
 export async function getAllGenres(req, res) {
   const allGenres = await genresRepository.getAllGenres();
@@ -15,5 +15,5 @@ export async function getSingleGenre(req, res) {
     return res.status(200).json(genre);
   }
 
-  // throw new HTTPError(404, "Genre does not exist");
+  throw new HTTPError(404, "Genre does not exist");
 }

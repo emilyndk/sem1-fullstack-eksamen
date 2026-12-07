@@ -1,5 +1,5 @@
 info:
-  name: Get single agerating
+  name: Get single customer
   type: http
   seq: 2
 

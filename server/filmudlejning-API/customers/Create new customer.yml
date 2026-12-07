@@ -6,6 +6,15 @@ info:
 http:
   method: POST
   url: http://localhost:3000/customers/
+  body:
+    type: json
+    data: |-
+      {
+        "first_name": "edwl",
+        "last_name": "edwl",
+        "username": "ekdw",
+        "email": "nfrfef@gmail.com"
+      }
   auth: inherit
 
 settings:

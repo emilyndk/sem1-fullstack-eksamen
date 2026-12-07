@@ -1,0 +1,25 @@
+info:
+  name: Update customer
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:3000/customers/2
+  body:
+    type: json
+    data: |-
+      {
+        "first_name": "navn",
+        "last_name": "efternavn",
+        "username": "nyt_brugernavn",
+        "email": "ny@email.dk"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

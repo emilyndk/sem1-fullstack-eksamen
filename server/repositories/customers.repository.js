@@ -16,18 +16,23 @@ export async function getCustomerById(id) {
   }
 }
 
-export async function createCustomer(first_name, last_name, email, username) {
+export async function createCustomer({
+  first_name,
+  last_name,
+  email,
+  username,
+}) {
   const result = await db.query(
-    "INSERT INTO customers (first_name, last_name, email, username) VALUES $1, $2, $3",
-    [first_name],
-    [last_name],
-    [email],
-    [username],
+    `INSERT INTO customers (first_name, last_name, email, username)
+     VALUES ($1, $2, $3, $4)
+     RETURNING *`,
+    [first_name, last_name, email, username],
   );
+
   return result.rows[0];
 }
 
-export async function updateStudent(id, customer) {
+export async function updateCustomer(id, customer) {
   const query = `
     UPDATE customers 
     SET first_name = $1, last_name = $2, email = $3, username = $4 
@@ -44,4 +49,10 @@ export async function updateStudent(id, customer) {
 
   const result = await db.query(query, values);
   return result.rows[0];
+}
+
+export async function deleteCustomer(id) {
+  const result = db.query("DELETE FROM customers WHERE id = $1", [id]);
+
+  return result.rows;
 }

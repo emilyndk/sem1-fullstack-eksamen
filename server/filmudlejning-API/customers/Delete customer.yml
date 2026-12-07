@@ -1,0 +1,25 @@
+info:
+  name: Delete customer
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: http://localhost:3000/customers/52
+  body:
+    type: json
+    data: |-
+      {
+        "first_name": "navn",
+        "last_name": "efternavn",
+        "username": "nyt_brugernavn",
+        "email": "ny@email.dk"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
