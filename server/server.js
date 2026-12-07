@@ -1,11 +1,18 @@
 import express from "express";
+import genresRouter from "./routers/genres.router.js";
+import ageratingsRouter from "./routers/ageratings.router.js";
 
 const app = express();
 
 app.use(express.json());
+
+app.use("/genres", genresRouter);
+app.use("/ageratings", ageratingsRouter);
 
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(`Filmudlejning API kører på http://localhost:${PORT}`);
 });
+
+// error handler
