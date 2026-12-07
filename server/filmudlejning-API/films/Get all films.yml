@@ -1,0 +1,15 @@
+info:
+  name: Get all films
+  type: http
+
+http:
+  method: GET
+  url: http://localhost:3000/films
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
