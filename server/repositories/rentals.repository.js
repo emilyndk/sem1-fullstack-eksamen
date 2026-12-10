@@ -29,10 +29,26 @@ export async function createRental({ customer_id, film_id }) {
   return result.rows[0];
 }
 
+// Regel 2:
 // når der er gået 24 timer skal returned_at have samme værdi som due_at's værdi som er now
 // (eller efter now da den først tjekker klokken når brugeren faktisk klikker på noget igen)
 // det skal den gøre på den rental der har det aktuelle customer_id (som vi her får i parametret fra controller), OG
-// denne rental skal også have værdien NULL i returned_at, OG denne rental skal også have værdien (nuværende tidspunkt) på due_at
+// denne rental skal også have værdien NULL i returned_at, OG denne rental skal også have en værdi på due_at som er
+// ligmed eller tidligere end NOW(), hvilket er det nuværende klokkeslæt LIGE NU hvor queryen køres og rækken opdateres
+
+// vi får customerId fra service som er ansvarlig for vores forretnignsregler
+// service kalder denne funktion hver gang at brugeren vil kigge på sine rentals på profilsiden
+// service kalder også denne funktion hver gang brugeren lejer en film, og det gør den fordi at hvis der er rentals der er expired, så
+// skal disse expired rentals ikke tælle med i "max 5 rentals af gangen" reglen
+
+// det er kun returned_at der bliver sat fra NULL til at have samme værdi som due_at
+// rental_at og due_at har allerede fået deres værdier som er deres default værdier de fik, da rækken blev oprettet i
+// databasen altså rental_at fik CURRENT TIMESTAMP og due_at fik CURRENT_TIMESTAMP + '24:00:00'::interval
+// denne funktion opdaterer rentals for denne customer (WHERE customer_id = $1),
+// den opdaterer kun de rentals som er aktive og kke returneret (AND returned_at IS NULL) (NULL er standard værdien når en rental oprettes),
+// den opdaterer kun de rentals hvor due_at er mindre end (tidligere end) NOW() altså nuværende klokkeslæt, hvad klokken er når denne query køres (AND due_at <= NOW())
+// for alle de rækker i rentals som opfylder disse ovenstående kriterier bliver opdateret, så deres returned_at ikke længere er NULL men har samme værdi
+// som due_at og dermed ik længere er aktiv.
 export async function returnExpiredRentals(customerId) {
   const result = await db.query(
     `UPDATE rentals
@@ -46,10 +62,23 @@ export async function returnExpiredRentals(customerId) {
   return result.rows;
 }
 
+/* forklaring af hvorfor vi både har
+- getRentalsByCustomerId som henter alle kundens rentals (service's funktion) getRentalsForCustomers
+bruger filter til at opdele dem i active og history)
+- og getActiveRentalsByCustomerId som kun henter kundens aktive rentals
+
+vi har begge funktioner fordi
+- getRentalsByCustomerId bruges til når vi gerne vil vise brugerens rentals men bare opdele dem i active og history
+- getActiveRentalsByCustomerId bruges til når kunden vil leje en ny film, og så skal vi tjekke hvor mange active rentals kunden i forvejen har
+så vi kan sørge for vores "max 5 rentals af gangen" regel
+
+*/
+
 // i history skal vi vise den aktuelle customer's tidligere rentals
-// hvorfor skal vi ikke siger WHERE returned_at IS ?? idk noget med not null altså hvordan ved den at det her er de inaktive
+// hvorfor skal vi ikke siger WHERE returned_at IS ?? hvordan ved den at det her er de inaktive
 // - Den ved det faktisk først i service fordi getRentalsByCustomerId henter alle rentals for kunden —
 // både de aktive (returned_at IS NULL) og historikken (returned_at IS NOT NULL) — i ét kald.
+// vi filtrerer dem og opdeler dem i service's funktion der hedder getRentalsForCustomer, hvori den kalder denne funktion
 export async function getRentalsByCustomerId(customerId) {
   const result = await db.query(
     `SELECT

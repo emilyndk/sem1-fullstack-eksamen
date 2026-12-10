@@ -5,11 +5,7 @@ info:
 
 http:
   method: GET
-  url: http://localhost:3000/rentals?customerId=2
-  params:
-    - name: customerId
-      value: "2"
-      type: query
+  url: http://localhost:3000/rentals/customers/4
   auth: inherit
 
 settings:
