@@ -1,10 +1,10 @@
 import { z } from "zod";
 
 export const CreateCustomerDTO = z.object({
-  first_name: z.string().trim().min(1, "Name is required"),
+  first_name: z.string().trim().min(1, "First name is required"),
   last_name: z.string().trim().min(1, "Last name is required"),
-  email: z.email("Indtast en gyldig mailadresse med @").trim(),
-  username: z.string().trim().min(3, "Brugernavn skal være mindst 3 tegn"),
+  email: z.email("Please enter a valid email address").trim(),
+  username: z.string().trim().min(3, "Username must be at least 3 characters"),
 });
 
 export const UpdateCustomerDTO = CreateCustomerDTO.partial();

@@ -1,0 +1,26 @@
+info:
+  name: Update rental
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:3000/rentals/2
+  body:
+    type: json
+    data: |-
+      {
+        "customer_id": 2,
+        "film_id": 1,
+        "rental_at": "2026-12-10T00:00:00.000Z",
+        "due_at": "2026-12-11T00:00:00.000Z",
+        "returned_at": null
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
