@@ -1,0 +1,16 @@
+info:
+  name: Get films by actor id
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: http://localhost:3000/films/actors/6
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

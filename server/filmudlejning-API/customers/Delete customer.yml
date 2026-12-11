@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: http://localhost:3000/customers/50
+  url: http://localhost:3000/customers/53
   body:
     type: json
     data: |-

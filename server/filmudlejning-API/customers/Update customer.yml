@@ -5,15 +5,15 @@ info:
 
 http:
   method: PUT
-  url: http://localhost:3000/customers/2
+  url: http://localhost:3000/customers/53
   body:
     type: json
     data: |-
       {
-        "first_name": "navn",
-        "last_name": "efternavn",
-        "username": "nyt_brugernavn",
-        "email": "ny@email.dk"
+        "first_name": "hj",
+        "last_name": "igl",
+        "username": "iyfti",
+        "email": "nioh@email.dk"
       }
   auth: inherit
 

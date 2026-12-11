@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "customer_id": 2,
+        "customer_id": 9,
         "film_id": 1,
         "rental_at": "2026-12-10T00:00:00.000Z",
         "due_at": "2026-12-11T00:00:00.000Z",

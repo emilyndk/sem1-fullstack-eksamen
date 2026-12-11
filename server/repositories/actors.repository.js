@@ -1,4 +1,4 @@
-import { db } from "../src/config/db";
+import { db } from "../src/config/db.js";
 
 // bruges ikke på siden
 export async function getAllActors() {

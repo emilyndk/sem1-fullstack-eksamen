@@ -7,7 +7,20 @@ export async function getAllFilms() {
 }
 
 export async function getFilmById(id) {
-  const result = await db.query("SELECT * FROM films WHERE id = $1", [id]);
+  // bruger LEFT JOIN fordi at et almindeligt JOIN (INNER JOIN) kun henter de rækker hvor der er et match i begge tabeller
+  // LEFT JOIN tager alle de rækker fra venstre tabel (den første tabel man nævner altså films i dette tilfælde, det der
+  // står til venstre for ordet LEFT JOIN) uanset om der er et match i den højre tabel eller ej
+  // (men faktisk kan vi også bruge normalt JOIN (INNER JOIN) fordi vi ved at alle rækker i films har en age rating,
+  // så alle rækker i venstre tabel har et match i højre)
+  const result = await db.query(
+    `SELECT
+       films.*,
+       age_ratings.rating AS age_rating
+     FROM films
+     LEFT JOIN age_ratings ON films.age_rating_id = age_ratings.id
+     WHERE films.id = $1`,
+    [id],
+  );
 
   if (result.rowCount === 0) {
     return null;

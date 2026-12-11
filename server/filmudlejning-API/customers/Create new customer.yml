@@ -10,10 +10,10 @@ http:
     type: json
     data: |-
       {
-        "first_name": "edwl",
-        "last_name": "edwl",
-        "username": "ekdw",
-        "email": "nfrfef@gmail.com"
+        "first_name": "j",
+        "last_name": "o",
+        "username": "hgj",
+        "email": "nffef@gmail.com"
       }
   auth: inherit
 
