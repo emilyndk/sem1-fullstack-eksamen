@@ -17,3 +17,11 @@ export async function getSingleActor(req, res) {
 
   throw new HTTPError(404, "Actor does not exist");
 }
+
+// vises på filmdetails siden
+export async function getActorsByFilmId(req, res) {
+  const { filmId } = req.params;
+  const actors = await actorsRepository.getActorsByFilmId(filmId);
+
+  return res.status(200).json(actors);
+}

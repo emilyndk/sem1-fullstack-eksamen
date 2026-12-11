@@ -16,11 +16,11 @@ app.use("/customers", customersRouter);
 app.use("/actors", actorsRouter);
 app.use("/rentals", rentalsRouter);
 
+// error handler
+app.use(errorHandler);
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(`Filmudlejning API kører på http://localhost:${PORT}`);
 });
-
-// error handler
-app.use(errorHandler);

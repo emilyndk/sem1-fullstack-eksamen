@@ -17,3 +17,17 @@ export async function getSingleFilm(req, res) {
 
   throw new HTTPError(404, "Film does not exist");
 }
+
+export async function getFilmsByActorId(req, res) {
+  const { actorId } = req.params;
+
+  const films = await filmsRepository.getFilmsByActorId(actorId);
+  return res.status(200).json(films);
+}
+
+export async function getFilmsByGenreId(req, res) {
+  const { genreId } = req.params;
+
+  const films = await filmsRepository.getFilmsByGenreId(genreId);
+  return res.status(200).json(films);
+}
