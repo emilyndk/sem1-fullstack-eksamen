@@ -7,7 +7,7 @@ export async function getAllActors() {
 }
 
 // bruges ikke på siden
-export async function getSingleActor(actorId) {
+export async function getActorById(actorId) {
   const actor = await db.query(`SELECT * FROM actors WHERE id = $1`, [actorId]);
   return actor.rows[0];
 }
