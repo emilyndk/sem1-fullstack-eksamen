@@ -23,10 +23,13 @@ function HomePage() {
   const featuredFilm = films[0];
 
   // find de 8 nyeste film
+  // slice() kopierer en del af et array ud i et nyt array uden at ændre det oprindelige array, så den
+  // tager de første 8 elementer i films fra række 0-8 og gemmer dem i const newestFilms
+  // nemt fordi i films.repository.js i backenden henter den alle films med order by release_date
   const newestFilms = films.slice(0, 8);
 
   // find film fra før år 1980
-  // lav release_date om til et tal så den kan bruge matematik til at regne
+  // lav release_date om til et tal så den kan bruge matematik til at regne ud om release_date's værdi er mindre end 1980
   const oldFilms = films.filter(
     (film) => new Date(film.release_date).getFullYear() < 1980,
   );
@@ -41,11 +44,14 @@ function HomePage() {
 
   // find film for voksne
   const grownUpFilms = films.filter((film) => film.age_rating === "+18");
+
   // find film for teens
   const teenFilms = films.filter(
     (film) => film.age_rating === "+12" || film.age_rating === "+15",
   );
-  // henter alle film en gang når siden loader
+
+  // henter alle film én gang når siden loader
+  // det tomme dependency array [] betyder at useEffect kun køres en gang
   useEffect(() => {
     async function loadFilms() {
       try {
@@ -91,6 +97,7 @@ function HomePage() {
           Search results for "{searchText}"
         </h2>
 
+        {/* hvis search results er 0 skal koden efter ? køres, hvis det ikke er 0 skal koden efter : køres */}
         {searchResults.length === 0 ? (
           <p className="text-text-secondary">No films matched your search.</p>
         ) : (
