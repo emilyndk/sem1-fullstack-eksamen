@@ -1,7 +1,16 @@
 import { db } from "../src/config/db.js";
 
+// bruger left join så vi nemt kan vise film for børn baseret på age rating
+// bruger order by release_date så vi kan tage den film med den nyeste release date og have den som featured i hero på forsiden
 export async function getAllFilms() {
-  const result = await db.query("SELECT * FROM films");
+  const result = await db.query(`
+    SELECT
+      films.*,
+      age_ratings.rating AS age_rating
+    FROM films
+    LEFT JOIN age_ratings ON films.age_rating_id = age_ratings.id
+    ORDER BY release_date DESC
+  `);
 
   return result.rows;
 }

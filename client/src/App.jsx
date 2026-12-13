@@ -1,16 +1,15 @@
 import "./App.css";
+import "./index.css";
 import { BrowserRouter, Route, Routes, Navigate } from "react-router";
 import MainLayout from "./layouts/MainLayout.jsx";
-import {
-  FilmDetailPage,
-  ActorPage,
-  HomePage,
-  LoginPage,
-  SignupPage,
-  ProfilePage,
-  WatchPage,
-  NotFoundPage,
-} from "./pages";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
+import FilmDetailPage from "./pages/FilmDetailPage.jsx";
+import ProfilePage from "./pages/ProfilePage.jsx";
+import WatchPage from "./pages/WatchPage.jsx";
+import SignupPage from "./pages/SignupPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
+import HomePage from "./pages/HomePage.jsx";
+import ActorPage from "./pages/ActorPage.jsx";
 
 function App() {
   return (

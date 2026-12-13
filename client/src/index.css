@@ -13,7 +13,7 @@
   --accent-500: #11ecd6;
   --accent-500-disabled: color-mix(in srgb, #11ecd6 40%, transparent);
 
-  /* typography primitives */
+  /* typography */
   --font-display-sans: "Inter", system-ui, sans-serif;
 
   --size-2xl: 2rem; /* 32px */
@@ -28,14 +28,17 @@
 
 @theme {
   /* colors */
-
   --color-canvas: var(--neutral-950);
   --color-surface: var(--neutral-900);
+
   --color-border-primary: var(--neutral-100);
   --color-border-secondary: var(--neutral-400);
+
   --color-text-primary: var(--neutral-100);
-  --color-text-secondary: var(--neutral-400);
+  --color-text-secondary: var(--neutral-200);
   --color-text-tertiary: var(--neutral-950);
+  --color-text-logo: var(--accent-500);
+
   --color-action-primary: var(--accent-500);
   --color-action-primary-disabled: var(--accent-500-disabled);
   --color-action-secondary: var(--accent-500-disabled);
@@ -59,4 +62,13 @@
     color: var(--color-text-primary);
     font-family: var(--font-sans);
   }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
