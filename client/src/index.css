@@ -22,6 +22,15 @@
   --size-md: 1rem; /* 16px */
   --size-sm: 0.875rem; /* 14px */
   --size-2xs: 0.625rem; /* 10px */
+
+  /* spacing & layout */
+  --space-8: 0.5rem; /* 8px */
+  --space-10: 0.625rem; /* 10px */
+  --space-34: 2.125rem; /* 34px */
+  --space-64: 6rem;
+  --space-80: 7rem;
+  /* grid margin */
+  --space-50: 3.5rem;
 }
 
 /* 02 - Semantic tokens */
@@ -54,6 +63,15 @@
   --text-button-small: var(--size-sm);
   --text-meta: var(--size-sm);
   --text-pill: var(--size-2xs);
+
+  /* spacing (giver pt-spacebar-xs, px-grid-margin, gap-grid-gutter osv.) */
+  --spacing-spacebar-xxs: var(--space-8);
+  --spacing-spacebar-xs: var(--space-10);
+  --spacing-spacebar-small: var(--space-34);
+  --spacing-spacebar-medium: var(--space-64);
+  --spacing-spacebar-large: var(--space-80);
+
+  --spacing-grid-margin: var(--space-50);
 }
 
 @layer base {

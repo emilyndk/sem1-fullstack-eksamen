@@ -44,7 +44,8 @@ export async function getFilmsByActorId(actorId) {
     `SELECT
        films.id,
        films.title,
-       films.img
+       films.img,
+       films.trailer
      FROM films
      JOIN films_actors ON films.id = films_actors.film_id
      WHERE films_actors.actor_id = $1`,
@@ -60,7 +61,8 @@ export async function getFilmsByGenreId(genreId) {
     `SELECT
        films.id,
        films.title,
-       films.img
+       films.img,
+       films.trailer
      FROM films
      JOIN films_genres ON films.id = films_genres.film_id
      WHERE films_genres.genre_id = $1`,

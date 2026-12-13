@@ -7,7 +7,7 @@ import FilmCarousel from "../components/FilmCarousel";
 const API_URL = "http://localhost:3000";
 
 function HomePage() {
-  const { searchText } = useOutletContext();
+  const { searchText, isSearchOpen } = useOutletContext();
   const navigate = useNavigate();
 
   const [films, setFilms] = useState([]);
@@ -52,6 +52,7 @@ function HomePage() {
 
   // henter alle film én gang når siden loader
   // det tomme dependency array [] betyder at useEffect kun køres en gang
+  // bruger useEffect så vi kan styre hvornår den skal køre funktionen loadFilms som ligger inden i
   useEffect(() => {
     async function loadFilms() {
       try {
@@ -74,30 +75,48 @@ function HomePage() {
   }, []);
 
   if (error) {
-    return <p className="text-text-secondary pt-24 px-8">Error: {error}</p>;
+    return (
+      <section className="w-full flex-1 flex items-center flex-col justify-center text-text-secondary gap-6 px-grid-margin py-12">
+        <div className="flex flex-col items-center max-w-md text-center gap-2">
+          <p className="text-text-primary text-h2">Couldn't load films</p>
+          <p className="text-body">
+            We had trouble connecting to the server ({error}). Please check your
+            connection and try again.
+          </p>
+        </div>
+        <Button variant="secondary" onClick={() => window.location.reload()}>
+          Try again
+        </Button>
+      </section>
+    );
   }
 
   if (isLoading) {
-    return <p className="text-text-secondary pt-24 px-8">Loading films...</p>;
+    return (
+      <p className="text-text-secondary pt-24 px-grid-margin">
+        Loading films...
+      </p>
+    );
   }
 
-  // søgevisning: filtrerer på title og summary
-  if (query) {
-    const searchResults = films.filter((film) => {
-      // hvis film.title indeholder det ord der står i søgefeltet, så skal filmen vises
-      const matchesTitle = film.title.toLowerCase().includes(query);
-      const matchesSummary = film.summary.toLowerCase().includes(query);
-      // || spørger: er mindst én af betingelserne sande
-      return matchesTitle || matchesSummary;
-    });
+  // søgevisning: viser hele kataloget når søgefeltet åbnes og filtrerer på title og summary når man skriver
+
+  if (isSearchOpen) {
+    // tjekker om query har indhold, hvis ja skal den filtrere på films, hvis false skal den vise alle films ufiltreret
+    const searchResults = query
+      ? films.filter((film) => {
+          const matchesTitle = film.title.toLowerCase().includes(query);
+          const matchesSummary = film.summary.toLowerCase().includes(query);
+          return matchesTitle || matchesSummary;
+        })
+      : films;
 
     return (
-      <section className="pt-24 px-8 pb-12">
-        <h2 className="text-h2 text-text-primary mb-4">
-          Search results for "{searchText}"
+      <section className="pt-spacebar-medium px-grid-margin pb-spacebar-small">
+        <h2 className="text-h2 text-text-primary mb-spacebar-small">
+          {query ? `Search results for "${searchText}"` : "All films"}
         </h2>
 
-        {/* hvis search results er 0 skal koden efter ? køres, hvis det ikke er 0 skal koden efter : køres */}
         {searchResults.length === 0 ? (
           <p className="text-text-secondary">No films matched your search.</p>
         ) : (
@@ -131,7 +150,7 @@ function HomePage() {
           <div className="absolute inset-0 bg-linear-to-t from-canvas via-canvas/10 to-transparent" />
 
           {/* title*/}
-          <div className="absolute bottom-10 left-8 right-8 max-w-xl space-y-4">
+          <div className="absolute bottom-10 left-grid-margin right-grid-margin max-w-xl space-y-spacebar-small">
             <h1 className="text-h1 text-text-primary uppercase tracking-wide">
               {featuredFilm.title}
             </h1>
@@ -142,17 +161,16 @@ function HomePage() {
             </p>
 
             {/* button*/}
-            <div className="pt-2">
-              <Button onClick={() => navigate(`/films/${featuredFilm.id}`)}>
-                Rent {featuredFilm.price} kr.
-              </Button>
-            </div>
+
+            <Button onClick={() => navigate(`/films/${featuredFilm.id}`)}>
+              Rent {featuredFilm.price} kr.
+            </Button>
           </div>
         </section>
       )}
 
       {/* karruseller til newestFilms, shortFilms og kidsFilms */}
-      <section className="pb-12 space-y-8">
+      <section className="pb-spacebar-small space-y-spacebar-small">
         <FilmCarousel title="Just added" films={newestFilms} />
         <FilmCarousel title="Films shorter than 2 hours" films={shortFilms} />
         <FilmCarousel title="For kids" films={kidsFilms} />

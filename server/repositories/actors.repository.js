@@ -18,7 +18,8 @@ export async function getActorsByFilmId(filmId) {
     `SELECT
        actors.id,
        actors.first_name,
-       actors.last_name
+       actors.last_name,
+       actors.img
      FROM actors
      JOIN films_actors ON actors.id = films_actors.actor_id
      WHERE films_actors.film_id = $1`,
