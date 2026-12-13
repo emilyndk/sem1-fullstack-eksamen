@@ -170,7 +170,7 @@ function HomePage() {
       )}
 
       {/* karruseller til newestFilms, shortFilms og kidsFilms */}
-      <section className="pb-spacebar-small space-y-spacebar-small">
+      <section className="pb-spacebar-small space-y-spacebar-xs">
         <FilmCarousel title="Just added" films={newestFilms} />
         <FilmCarousel title="Films shorter than 2 hours" films={shortFilms} />
         <FilmCarousel title="For kids" films={kidsFilms} />

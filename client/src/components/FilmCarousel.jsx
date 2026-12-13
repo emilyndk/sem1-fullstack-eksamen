@@ -2,7 +2,7 @@
 import React from "react";
 import FilmCard from "./FilmCard";
 
-function FilmRow({ title, films }) {
+function FilmCarousel({ title, films }) {
   if (!films || films.length === 0) {
     return null;
   }
@@ -19,4 +19,4 @@ function FilmRow({ title, films }) {
   );
 }
 
-export default FilmRow;
+export default FilmCarousel;
