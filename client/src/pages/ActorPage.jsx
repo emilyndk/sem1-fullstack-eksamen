@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router";
-import FilmCard from "../components/FilmCard";
 import Button from "../components/Button";
 import FilmCarousel from "../components/FilmCarousel";
 
