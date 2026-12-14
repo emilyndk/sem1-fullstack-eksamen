@@ -128,7 +128,15 @@ function FilmDetailPage() {
                 <p>{film.duration} min</p>
                 <p>{film.age_rating}</p>
               </div>
-
+              {/* on click skal button input ændres til watch. altså knappen skal først ændre input fra rent til watch men først skal den faktisk tjekke om useren er logget ind og hvis ik så skal denne knap linkes til login og når useren er logget ind så skal useren sendes til profile
+men hvis useren var logget ind da de klikkede rent så skal den tjekke om useren gerne må leje denne film altså den
+skal tjekke at brugeren har max 4 active rentals i forvejen og den skal også tjekke om denne film allerede er del af userens
+active rentals for de må ikke leje en film de allerede er igang med at leje.
+hvis useren gerne må leje filmen så skal knappens input ændres fra rent til watch
+og når useren klikker
+watch skal den navigere til watch siden
+og efter 24 timer når filmen automatisk returneres og ik længere er active så skal watch knappen ændres til rent
+og hvis useren er inde på watch siden så skal der komme en besked frem hvor der står den er udløbet */}
               <Button onClick="" className="w-fit">
                 Rent {film.price} kr.
               </Button>
