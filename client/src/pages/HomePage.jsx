@@ -20,7 +20,7 @@ function HomePage() {
 
   // find filmen med seneste release_date hvilket er nemt da jeg i films.repository.js skrev order by release_date i getAllFilms
   // 0 betyder den første række i films databasen
-  const featuredFilm = films[0];
+  const featuredFilm = films[23];
 
   // find de 8 nyeste film
   // slice() kopierer en del af et array ud i et nyt array uden at ændre det oprindelige array, så den

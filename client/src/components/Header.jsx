@@ -21,7 +21,7 @@ function Header({ searchText, setSearchText, isSearchOpen, setIsSearchOpen }) {
   // isSearchOpen skal også sættes false når man klikker på logoet. vi har brug for denne funktion da vi gerne vil lukke
   // søgefeltet når vi klikker på logoet selvom logoet tager en til forsiden hvilket har urlen /
   // vi kalder closeSearch ved onClick på logoet
-  function closeSarch() {
+  function closeSearch() {
     setIsSearchOpen(false);
     setSearchText("");
   }
@@ -32,10 +32,8 @@ function Header({ searchText, setSearchText, isSearchOpen, setIsSearchOpen }) {
     setIsSearchOpen(true);
     // tag brugeren hen til forsiden
     navigate("/");
-    // gør så input får focus (ellers skulle man klikke 2 gange)
-    setTimeout(() => {
-      document.getElementById("search-input")?.focus();
-    }, 0);
+    // gør så input får focus / så man kan skrive noget med det samme (ellers skulle man klikke 2 gange)
+    document.getElementById("search-input").focus();
   }
 
   return (
@@ -43,7 +41,7 @@ function Header({ searchText, setSearchText, isSearchOpen, setIsSearchOpen }) {
       <header className="flex w-full top-0 fixed px-grid-margin pt-4 pb-6 items-center justify-between z-50 bg-linear-to-b from-black/80 via-black/40 to-transparent">
         {/* logo */}
         <Link
-          onClick={closeSarch}
+          onClick={closeSearch}
           to="/"
           className="text-text-logo text-h1 font-black"
         >

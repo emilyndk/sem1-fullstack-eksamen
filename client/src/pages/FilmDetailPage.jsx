@@ -16,7 +16,7 @@ function FilmDetailPage() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
-  // note: jeg skal også hente genres da films_genres også er many to many ligesom films_actors
+
   useEffect(() => {
     async function loadFilmDetails() {
       setIsLoading(true);
@@ -99,7 +99,6 @@ function FilmDetailPage() {
   return (
     <>
       <section className="w-full flex flex-col  px-grid-margin pb-spacebar-small pt-spacebar-medium">
-        {/* film title, summary, img, genre, button, language, age rating, duration */}
         {/* film title, summary, img, genre, button, language, age rating, duration */}
         <section className="flex items-stretch justify-between gap-spacebar-large pb-spacebar-large">
           {/* venstre del: title, summary, genre, language, age rating, duration */}
