@@ -2,8 +2,9 @@ import React from "react";
 import Button from "../components/Button";
 import { useNavigate } from "react-router";
 import { useEffect, useState } from "react";
+import ActiveRentalCard from "../components/ActiveRentalCard";
 
-const API_URL = "http://localhost:300";
+const API_URL = "http://localhost:3000";
 
 function ProfilePage() {
   const navigate = useNavigate();
@@ -80,9 +81,11 @@ function ProfilePage() {
       <section className="w-full flex flex-col flex-1  px-grid-margin pb-spacebar-small pt-spacebar-medium">
         <div className="flex flex-col gap-spacebar-medium">
           <div className="flex justify-between">
-            <div className="flex flex-col gap-spacebar-xxs text-body">
-              <p>{customer.first_name} customer.last_name</p>
-              <p>customer.email</p>
+            <div className="flex flex-col gap-spacebar-xxs">
+              <p>
+                {customer.first_name} {customer.last_name}
+              </p>
+              <p>{customer.email}</p>
             </div>
             <Button variant="secondary" onClick={handleLogout}>
               Log out
@@ -90,11 +93,16 @@ function ProfilePage() {
           </div>
 
           <div className="flex flex-col gap-spacebar-xs">
-            <h1>Active rentals</h1>
-            <p className="text-text-secondary text-body">
+            <h1>{`Active rentals (${rentals.active.length} / 5)`}</h1>
+            <p className="text-text-secondary">
               You can have up to 5 active rentals at a time. Each rental is
-              autmatically returned after 24 hours.
+              automatically returned after 24 hours.
             </p>
+            <div className="flex flex-wrap gap-spacebar-small">
+              {rentals.active.map((rental) => (
+                <ActiveRentalCard key={rental.id} rental={rental} />
+              ))}
+            </div>
           </div>
         </div>
       </section>
