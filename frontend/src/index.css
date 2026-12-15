@@ -90,3 +90,17 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+p {
+  font-size: var(--text-body);
+}
+
+h1 {
+  font-size: var(--text-h1);
+}
+h2 {
+  font-size: var(--text-h2);
+}
+h3 {
+  font-size: var(--text-h3);
+}

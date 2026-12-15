@@ -17,6 +17,12 @@ function FilmDetailPage() {
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
 
+  const [rentError, setRentError] = useState("");
+  const [isRented, setIsRented] = useState(false);
+  // isRenting skal kun være true mens post requesten fetch er igang, det gør bare at kanppen bliver disabled mens
+  // den er ved at fetche fra rentals, det er ligesom isLoading
+  const [isRenting, setIsRenting] = useState(false);
+
   useEffect(() => {
     async function loadFilmDetails() {
       setIsLoading(true);
@@ -54,6 +60,48 @@ function FilmDetailPage() {
     }
     loadFilmDetails();
   }, [filmId]);
+
+  async function handleRentClick() {
+    setRentError("");
+    const customerId = localStorage.getItem("customerId");
+
+    // hvis brugeren ikke er logget ind skal den redirect til login og sende state med, så
+    // når brugeren har logget ind sender login knappen brugeren tilbage til denne her side
+    if (!customerId) {
+      navigate("/login", {
+        state: { from: `/films/${filmId}` },
+      });
+      return;
+    }
+    // mens den prøver at fetche skal isRenting være true så kanppen Rent bliver disabled så brugeren ikke kan spam-klikke knappen mens
+    // den arbejder
+    setIsRenting(true);
+
+    try {
+      const res = await fetch(`${API_URL}/rentals`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          customer_id: Number(customerId),
+          film_id: Number(filmId),
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || "Could not rent film.");
+      }
+      // når setIsRented er true betyder det så at rental_at kolonnen får en værdi
+      setIsRented(true);
+    } catch (err) {
+      setRentError(err.message);
+    } finally {
+      setIsRenting(false);
+    }
+  }
 
   if (error) {
     return (
@@ -128,18 +176,39 @@ function FilmDetailPage() {
                 <p>{film.duration} min</p>
                 <p>{film.age_rating}</p>
               </div>
-              {/* on click skal button input ændres til watch. altså knappen skal først ændre input fra rent til watch men først skal den faktisk tjekke om useren er logget ind og hvis ik så skal denne knap linkes til login og når useren er logget ind så skal useren sendes til profile
-men hvis useren var logget ind da de klikkede rent så skal den tjekke om useren gerne må leje denne film altså den
-skal tjekke at brugeren har max 4 active rentals i forvejen og den skal også tjekke om denne film allerede er del af userens
-active rentals for de må ikke leje en film de allerede er igang med at leje.
-hvis useren gerne må leje filmen så skal knappens input ændres fra rent til watch
-og når useren klikker
-watch skal den navigere til watch siden
-og efter 24 timer når filmen automatisk returneres og ik længere er active så skal watch knappen ændres til rent
-og hvis useren er inde på watch siden så skal der komme en besked frem hvor der står den er udløbet */}
-              <Button onClick="" className="w-fit">
-                Rent {film.price} kr.
-              </Button>
+              {/* on click skal button input ændres til watch.
+                altså knappen skal først ændre input fra rent til watch men først skal den faktisk tjekke om useren er logget ind og 
+                hvis ik så skal denne knap linkes til login og når useren er logget ind så skal useren sendes til profile
+                men hvis useren var logget ind da de klikkede rent så skal den tjekke om useren gerne må leje denne film altså den
+                skal tjekke at brugeren har max 4 active rentals i forvejen og den skal også tjekke om denne film allerede er del af userens
+                active rentals for de må ikke leje en film de allerede er igang med at leje.
+                hvis useren gerne må leje filmen så skal knappens input ændres fra rent til watch
+                og når useren klikker watch skal den navigere til watch siden 
+                og efter 24 timer når filmen automatisk returneres og ik længere er active så skal watch knappen ændres til rent
+                og hvis useren er inde på watch siden så skal der komme en besked frem hvor der står den er udløbet */}
+
+              {/* her skal vi tjekke om brugerne er logget ind
+                hvis ja, opret rental
+                hvis nej, send bruger til login MED state så brugeren kan komme tilbage herhen efter */}
+
+              {isRented ? (
+                <Button
+                  onClick={() => navigate(`/watch/${filmId}`)}
+                  className="w-fit"
+                >
+                  Watch
+                </Button>
+              ) : (
+                <Button
+                  onClick={handleRentClick}
+                  disabled={isRenting}
+                  className="w-fit"
+                >
+                  {isRenting ? "Renting..." : `Rent ${film.price} kr.`}
+                </Button>
+              )}
+
+              {rentError && <p>{rentError}</p>}
             </div>
           </div>
 

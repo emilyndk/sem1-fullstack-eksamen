@@ -82,6 +82,9 @@ function Header({ searchText, setSearchText, isSearchOpen, setIsSearchOpen }) {
             />
           </div>
           {/* profile icon */}
+          {/* skal tjekke om localstorage har et customerId hvilket vil sige at brugeren er logget ind
+          hvis logget ind, send bruger til profile
+          hvis ikke, send bruger til login UDEN at sende state med */}
           <Link to="/profile">
             <img
               className="cursor-pointer w-9 h-9"
