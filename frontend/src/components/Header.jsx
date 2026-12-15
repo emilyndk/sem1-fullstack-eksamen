@@ -36,6 +36,7 @@ function Header({ searchText, setSearchText, isSearchOpen, setIsSearchOpen }) {
     document.getElementById("search-input").focus();
   }
 
+  const customerId = localStorage.getItem("customerId");
   return (
     <>
       <header className="flex w-full top-0 fixed px-grid-margin pt-4 pb-6 items-center justify-between z-50 bg-linear-to-b from-black/80 via-black/40 to-transparent">
@@ -85,13 +86,24 @@ function Header({ searchText, setSearchText, isSearchOpen, setIsSearchOpen }) {
           {/* skal tjekke om localstorage har et customerId hvilket vil sige at brugeren er logget ind
           hvis logget ind, send bruger til profile
           hvis ikke, send bruger til login UDEN at sende state med */}
-          <Link to="/profile">
-            <img
-              className="cursor-pointer w-9 h-9"
-              src="/svg/profile.svg"
-              alt="Profile icon"
-            />
-          </Link>
+
+          {customerId ? (
+            <Link to="/profile">
+              <img
+                className="cursor-pointer w-9 h-9"
+                src="/svg/profile.svg"
+                alt="Profile icon"
+              />
+            </Link>
+          ) : (
+            <Link to="/login">
+              <img
+                className="cursor-pointer w-9 h-9"
+                src="/svg/profile.svg"
+                alt="Profile icon"
+              />
+            </Link>
+          )}
         </div>
       </header>
     </>

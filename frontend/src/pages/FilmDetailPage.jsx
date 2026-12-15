@@ -27,6 +27,8 @@ function FilmDetailPage() {
     async function loadFilmDetails() {
       setIsLoading(true);
       setError("");
+      setIsRented(false);
+
       try {
         const [filmRes, castRes, genresRes] = await Promise.all([
           fetch(`${API_URL}/films/${filmId}`),
@@ -52,6 +54,24 @@ function FilmDetailPage() {
         setFilm(filmData);
         setCast(castData);
         setGenres(genresData);
+
+        const customerId = localStorage.getItem("customerId");
+        // tjekker om brugeren er logget ind
+        if (customerId) {
+          // laver en const rentalsRes som er ligmed resltatet af fetch. vi fetcher rentals by customerId altså
+          // det samme id som er i localstorage
+          const rentalsRes = await fetch(
+            `${API_URL}/rentals/customers/${customerId}`,
+          );
+          // tjekker at responset er ok og ik har fejl
+          if (rentalsRes.ok) {
+            const rentalsData = await rentalsRes.json();
+            const hasActiveRental = rentalsData.active.some(
+              (rental) => Number(rental.film_id) === Number(filmId),
+            );
+            setIsRented(hasActiveRental);
+          }
+        }
       } catch (err) {
         setError(err.message);
       } finally {
