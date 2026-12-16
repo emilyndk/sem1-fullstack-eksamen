@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict HQtPaiL1L8BUouoHS8c714cHrCcbtsuGLc5NvocxdYfQkGkuhwjeIpOjo6vEcI6
+\restrict BD8NEz3wFVvMZIjoWQF9BFGd5vUJzsWgZgbHmPq5x61bc4TeusXQtqNxmTt3flG
 
 -- Dumped from database version 18.6 (Homebrew)
 -- Dumped by pg_dump version 18.6
 
--- Started on 2026-12-14 10:55:44 CET
+-- Started on 2026-12-16 12:11:56 CET
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -457,6 +457,9 @@ INSERT INTO public.customers VALUES (48, 'Lea', 'Nygaard', 'lea.nygaard@example.
 INSERT INTO public.customers VALUES (49, 'Mads', 'Buk', 'mads.buk@example.dk', 'mads_b');
 INSERT INTO public.customers VALUES (51, 'Kasper', 'Kock', 'kasper.kock@example.dk', 'kasper_k');
 INSERT INTO public.customers VALUES (2, 'navn', 'efternavn', 'ny@email.dk', 'nyt_brugernavn');
+INSERT INTO public.customers VALUES (54, 'SM', 'Hansen', 'sheenathekitsune@gmail.com', 'SheenatheKitsune');
+INSERT INTO public.customers VALUES (56, 'Emily', 'Nielsen', 'emily09@gmail.com', 'emily_n');
+INSERT INTO public.customers VALUES (57, 'Helene', 'Smed', 'helenesmed@gmail.com', 'helenesmed');
 
 
 --
@@ -479,7 +482,6 @@ INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (24, 'Mrs. Doubtfire', '
 INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (25, 'Mulan', '1998-06-19', 88, 39, 'Mulan disguises herself as a male warrior to take her aging father''s place in the army.', 2, '/images/films/mulan.webp', 'English', '/videos/demo-film.mp4', NULL);
 INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (26, 'Turner & Hooch', '1989-07-28', 97, 39, 'A neat-freak detective is forced to partner with a large, slobbering dog.', 2, '/images/films/turner-and-hooch.webp', 'English', '/videos/demo-film.mp4', NULL);
 INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (27, 'Home Alone 2', '1992-11-20', 120, 39, 'Kevin ends up alone in New York City and crosses paths with two familiar burglars.', 2, '/images/films/home-alone-2.jpg', 'English', '/videos/demo-film.mp4', NULL);
-INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (28, 'Saving Mr. Banks', '2013-12-13', 125, 39, 'Negotiations over the film rights to Mary Poppins uncover painful childhood memories.', 2, '/images/films/saving-mr-banks.webp', 'English', '/videos/demo-film.mp4', NULL);
 INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (29, 'Your Name', '2016-08-26', 107, 49, 'Two teenagers living far apart mysteriously begin swapping bodies.', 2, '/images/films/your-name.webp', 'English', '/videos/demo-film.mp4', NULL);
 INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (30, 'Spider-Man: Across the Spider-Verse', '2023-06-02', 140, 59, 'Miles Morales is catapulted across the multiverse alongside a team of Spider-People.', 2, '/images/films/spider-man-across-the-spider-verse.webp', 'English', '/videos/demo-film.mp4', NULL);
 INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (31, 'Back to the Future', '1985-07-03', 116, 39, 'Marty McFly is accidentally sent 30 years into the past in a time-traveling DeLorean.', 2, '/images/films/back-to-the-future.jpg', 'English', '/videos/demo-film.mp4', NULL);
@@ -499,6 +501,7 @@ INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (44, 'Mean Girls', '2004
 INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (46, 'Dirty Dancing', '1987-08-21', 100, 39, 'At a summer resort, Frances falls for the camp''s seasoned dance instructor.', 3, '/images/films/dirty-dancing.webp', 'English', '/videos/demo-film.mp4', NULL);
 INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (47, 'Cast Away', '2000-12-22', 143, 39, 'After a plane crash, a man must survive alone on a deserted island for years.', 3, '/images/films/cast-away.jpg', 'English', '/videos/demo-film.mp4', NULL);
 INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (48, 'Life Is Beautiful', '1997-12-20', 116, 39, 'A father uses humor and imagination to shield his young son from the horrors of a prison camp.', 3, '/images/films/life-is-beautiful.jpg', 'English', '/videos/demo-film.mp4', NULL);
+INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (28, 'Saving Mr. Banks', '2013-12-13', 125, 39, 'Negotiations over the film rights to Mary Poppins uncover painful childhood memories.', 5, '/images/films/saving-mr-banks.webp', 'English', '/videos/demo-film.mp4', NULL);
 INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (1, 'Hannah Montana: The Movie', '2009-04-10', 102, 39, 'Miley returns to her Tennessee hometown to reconnect with her roots.', 1, '/images/films/hannah-montana-the-movie.webp', 'English', '/videos/demo-film.mp4', NULL);
 INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (2, 'Anastasia', '1997-11-21', 94, 39, 'An amnesiac young woman journeys to Paris in search of her true family.', 1, '/images/films/anastasia.jpg', 'English', '/videos/demo-film.mp4', NULL);
 INSERT INTO public.films OVERRIDING SYSTEM VALUE VALUES (3, 'Hachiko', '2009-06-13', 93, 39, 'A devoted dog waits at a train station every day for his owner to return.', 1, '/images/films/hachiko.jpg', 'English', '/videos/demo-film.mp4', NULL);
@@ -939,17 +942,37 @@ INSERT INTO public.rentals VALUES (4, 4, 49, '2026-11-10 17:00:00+01', '2026-11-
 INSERT INTO public.rentals VALUES (5, 5, 64, '2026-12-04 15:00:00+01', '2026-12-05 15:00:00+01', NULL);
 INSERT INTO public.rentals VALUES (6, 6, 34, '2026-12-03 21:00:00+01', '2026-12-04 21:00:00+01', NULL);
 INSERT INTO public.rentals VALUES (7, 7, 32, '2026-11-15 14:00:00+01', '2026-11-16 14:00:00+01', '2026-11-16 00:00:00+01');
-INSERT INTO public.rentals VALUES (8, 8, 54, '2026-12-04 10:30:00+01', '2026-12-05 10:30:00+01', NULL);
 INSERT INTO public.rentals VALUES (9, 9, 6, '2026-11-25 13:00:00+01', '2026-11-26 13:00:00+01', '2026-11-26 00:00:00+01');
 INSERT INTO public.rentals VALUES (10, 10, 52, '2026-12-04 16:15:00+01', '2026-12-05 16:15:00+01', NULL);
 INSERT INTO public.rentals VALUES (12, 2, 1, '2026-12-10 01:36:58.832758+01', '2026-12-11 01:36:58.832758+01', NULL);
-INSERT INTO public.rentals VALUES (13, 2, 2, '2026-12-10 01:42:15.845184+01', '2026-12-11 01:42:15.845184+01', NULL);
 INSERT INTO public.rentals VALUES (14, 2, 3, '2026-12-10 01:42:21.248924+01', '2026-12-11 01:42:21.248924+01', NULL);
 INSERT INTO public.rentals VALUES (15, 2, 4, '2026-12-10 01:42:25.684917+01', '2026-12-11 01:42:25.684917+01', NULL);
 INSERT INTO public.rentals VALUES (16, 2, 5, '2026-12-10 01:42:37.556307+01', '2026-12-11 01:42:37.556307+01', NULL);
 INSERT INTO public.rentals VALUES (3, 3, 60, '2026-12-03 19:30:00+01', '2026-12-04 19:30:00+01', '2026-12-04 19:30:00+01');
-INSERT INTO public.rentals VALUES (17, 3, 6, '2026-12-10 01:43:35.543207+01', '2026-12-11 01:43:35.543207+01', NULL);
 INSERT INTO public.rentals VALUES (18, 9, 7, '2026-12-11 08:47:07.798545+01', '2026-12-12 08:47:07.798545+01', NULL);
+INSERT INTO public.rentals VALUES (17, 3, 6, '2026-12-10 01:43:35.543207+01', '2026-12-11 01:43:35.543207+01', '2026-12-11 01:43:35.543207+01');
+INSERT INTO public.rentals VALUES (19, 3, 45, '2026-12-15 16:22:16.520393+01', '2026-12-16 16:22:16.520393+01', NULL);
+INSERT INTO public.rentals VALUES (20, 3, 72, '2026-12-15 20:12:36.568978+01', '2026-12-16 20:12:36.568978+01', NULL);
+INSERT INTO public.rentals VALUES (21, 3, 59, '2026-12-15 20:12:41.940038+01', '2026-12-16 20:12:41.940038+01', NULL);
+INSERT INTO public.rentals VALUES (22, 3, 38, '2026-12-15 20:12:46.786809+01', '2026-12-16 20:12:46.786809+01', NULL);
+INSERT INTO public.rentals VALUES (23, 3, 19, '2026-12-15 20:12:49.922882+01', '2026-12-16 20:12:49.922882+01', NULL);
+INSERT INTO public.rentals VALUES (24, 4, 72, '2026-12-15 20:36:57.820345+01', '2026-12-16 20:36:57.820345+01', NULL);
+INSERT INTO public.rentals VALUES (25, 4, 59, '2026-12-15 20:37:11.834291+01', '2026-12-16 20:37:11.834291+01', NULL);
+INSERT INTO public.rentals VALUES (8, 8, 54, '2026-12-04 10:30:00+01', '2026-12-05 10:30:00+01', '2026-12-05 10:30:00+01');
+INSERT INTO public.rentals VALUES (13, 2, 2, '2026-12-10 01:42:15.845184+01', '2026-12-15 21:54:48.308968+01', NULL);
+INSERT INTO public.rentals VALUES (26, 13, 72, '2026-12-15 21:37:08.649541+01', '2026-12-15 21:58:11.682441+01', '2026-12-15 21:58:11.682441+01');
+INSERT INTO public.rentals VALUES (27, 13, 72, '2026-12-15 23:09:23.806336+01', '2026-12-16 23:09:23.806336+01', NULL);
+INSERT INTO public.rentals VALUES (28, 13, 45, '2026-12-15 23:09:34.904628+01', '2026-12-16 23:09:34.904628+01', NULL);
+INSERT INTO public.rentals VALUES (29, 12, 59, '2026-12-16 00:10:37.773759+01', '2026-12-17 00:10:37.773759+01', NULL);
+INSERT INTO public.rentals VALUES (30, 54, 61, '2026-12-16 00:48:48.694974+01', '2026-12-17 00:48:48.694974+01', NULL);
+INSERT INTO public.rentals VALUES (31, 56, 45, '2026-12-16 01:00:11.157317+01', '2026-12-17 01:00:11.157317+01', NULL);
+INSERT INTO public.rentals VALUES (32, 56, 72, '2026-12-16 01:10:45.330034+01', '2026-12-17 01:10:45.330034+01', NULL);
+INSERT INTO public.rentals VALUES (33, 56, 59, '2026-12-16 01:29:54.860652+01', '2026-12-17 01:29:54.860652+01', NULL);
+INSERT INTO public.rentals VALUES (34, 57, 19, '2026-12-16 10:49:56.186709+01', '2026-12-17 10:49:56.186709+01', NULL);
+INSERT INTO public.rentals VALUES (35, 57, 3, '2026-12-16 10:50:18.288855+01', '2026-12-17 10:50:18.288855+01', NULL);
+INSERT INTO public.rentals VALUES (36, 57, 41, '2026-12-16 10:50:42.518505+01', '2026-12-17 10:50:42.518505+01', NULL);
+INSERT INTO public.rentals VALUES (37, 57, 29, '2026-12-16 10:51:27.333486+01', '2026-12-17 10:51:27.333486+01', NULL);
+INSERT INTO public.rentals VALUES (38, 57, 72, '2026-12-16 10:51:30.516992+01', '2026-12-17 10:51:30.516992+01', NULL);
 
 
 --
@@ -976,7 +999,7 @@ SELECT pg_catalog.setval('public.age_ratings_id_seq', 6, true);
 -- Name: customers_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.customers_id_seq', 53, true);
+SELECT pg_catalog.setval('public.customers_id_seq', 57, true);
 
 
 --
@@ -1003,7 +1026,7 @@ SELECT pg_catalog.setval('public.genres_id_seq', 90, true);
 -- Name: rentals_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.rentals_id_seq', 18, true);
+SELECT pg_catalog.setval('public.rentals_id_seq', 38, true);
 
 
 --
@@ -1150,11 +1173,11 @@ ALTER TABLE ONLY public.rentals
     ADD CONSTRAINT rentals_film_id_fkey FOREIGN KEY (film_id) REFERENCES public.films(id) ON DELETE RESTRICT;
 
 
--- Completed on 2026-12-14 10:55:45 CET
+-- Completed on 2026-12-16 12:11:56 CET
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict HQtPaiL1L8BUouoHS8c714cHrCcbtsuGLc5NvocxdYfQkGkuhwjeIpOjo6vEcI6
+\unrestrict BD8NEz3wFVvMZIjoWQF9BFGd5vUJzsWgZgbHmPq5x61bc4TeusXQtqNxmTt3flG
 
