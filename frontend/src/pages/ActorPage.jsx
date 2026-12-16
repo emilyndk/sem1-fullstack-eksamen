@@ -20,23 +20,27 @@ function ActorPage() {
       setError("");
 
       try {
-        const [actorRes, filmsRes] = await Promise.all([
-          fetch(`${API_URL}/actors/${actorId}`),
-          fetch(`${API_URL}/films/actors/${actorId}`),
-        ]);
+        const actorRes = await fetch(`${API_URL}/actors/${actorId}`);
+
+        if (actorRes.status === 404) {
+          setActor(null);
+          setActorFilms([]);
+          return;
+        }
 
         if (!actorRes.ok) {
           throw new Error("Could not load actor");
         }
 
+        const actorData = await actorRes.json();
+        setActor(actorData);
+
+        const filmsRes = await fetch(`${API_URL}/films/actors/${actorId}`);
         if (!filmsRes.ok) {
           throw new Error("Could not load films for actor");
         }
 
-        const actorData = await actorRes.json();
         const filmsData = await filmsRes.json();
-
-        setActor(actorData);
         setActorFilms(filmsData);
       } catch (err) {
         setError(err.message);
@@ -69,7 +73,7 @@ function ActorPage() {
     return (
       <section className="w-full flex-1 flex items-center flex-col justify-center text-text-secondary gap-spacebar-xs text-h2 pt-spacebar-medium pb-spacebar-small">
         <div className="flex flex-col items-center max-w-md text-center gap-spacebar-xs">
-          <p className="text-text-primary">This actor doesn't exist</p>
+          <p className="text-text-primary text-h2">This actor doesn't exist</p>
           <p className="text-body">
             We couldn't find the actor you're looking for. They may have been
             removed or the link is incorrect.

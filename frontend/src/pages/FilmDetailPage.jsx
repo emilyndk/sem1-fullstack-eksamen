@@ -36,6 +36,11 @@ function FilmDetailPage() {
           fetch(`${API_URL}/genres/films/${filmId}`),
         ]);
 
+        if (filmRes.status === 404) {
+          setFilm(null);
+          return;
+        }
+
         if (!filmRes.ok) {
           throw new Error("Could not load film");
         }

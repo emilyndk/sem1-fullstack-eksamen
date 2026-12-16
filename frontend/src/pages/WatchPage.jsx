@@ -73,7 +73,7 @@ function WatchPage() {
       {/* Overlay øverst med tilbage-knap og filmtitel */}
       <div className="absolute top-0 left-0 right-0 z-10 flex items-center gap-spacebar-small px-grid-margin py-spacebar-small bg-gradient-to-b from-black/80 to-transparent">
         <p
-          className="cursor-pointer hover:text-text-logo text-h1"
+          className="cursor-pointer hover:text-text-logo text-h1 transition-all duration-300 ease-in-out hover:scale-125"
           onClick={() => navigate(-1)}
         >
           ←
