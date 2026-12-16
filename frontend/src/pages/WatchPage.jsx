@@ -84,6 +84,7 @@ function WatchPage() {
       <video
         src={film.video}
         controls
+        autoPlay
         className="w-full h-full object-contain"
       />
     </section>

@@ -94,12 +94,14 @@ function ProfilePage() {
           </div>
 
           <div className="flex flex-col gap-spacebar-small">
-            <div className="flex flex-col gap-spacebar-xs ">
-              <h1>{`Active rentals (${rentals.active.length} / 5)`}</h1>
-              <p className="text-text-secondary">
-                You can have up to 5 active rentals at a time. Each rental is
-                automatically returned after 24 hours.
-              </p>
+            <div className="flex flex-col gap-spacebar-small ">
+              <div className="flex flex-col gap-spacebar-xs">
+                <h1>{`Active rentals (${rentals.active.length} / 5)`}</h1>
+                <p className="text-text-secondary">
+                  You can have up to 5 active rentals at a time. Each rental is
+                  automatically returned after 24 hours.
+                </p>
+              </div>
 
               {rentals.active.length > 0 ? (
                 <div className="flex flex-wrap gap-spacebar-small">
@@ -124,7 +126,7 @@ function ProfilePage() {
             </div>
           </div>
           <div className="flex flex-col gap-spacebar-small">
-            <div className="flex flex-col gap-spacebar-xs ">
+            <div className="flex flex-col gap-spacebar-small ">
               <h1>History</h1>
               {rentals.history.length > 0 ? (
                 <div className="flex flex-wrap gap-spacebar-small">

@@ -84,6 +84,7 @@ function FilmDetailPage() {
   async function handleRentClick() {
     setRentError("");
     const customerId = localStorage.getItem("customerId");
+    setIsRented(false);
 
     // hvis brugeren ikke er logget ind skal den redirect til login og sende state med, så
     // når brugeren har logget ind sender login knappen brugeren tilbage til denne her side

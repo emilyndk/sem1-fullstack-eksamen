@@ -1,8 +1,6 @@
-import React from "react";
 import { Link, useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 import Button from "../components/Button";
-import { useLocation } from "react-router";
 
 const API_URL = "http://localhost:3000";
 
@@ -48,7 +46,10 @@ function LoginPage() {
     const matchedCustomer = customers.find(
       (customer) => customer.username === username,
     );
-
+    if (!matchedCustomer) {
+      setLoginError("No customer found with that username.");
+      return;
+    }
     localStorage.setItem("customerId", String(matchedCustomer.id));
     navigate(redirectTo);
   }
@@ -77,7 +78,7 @@ function LoginPage() {
   return (
     <>
       <section className="w-full flex flex-col flex-1  px-grid-margin pb-spacebar-small pt-spacebar-medium justify-center items-center">
-        <div className="flex flex-col gap-spacebar-small">
+        <div className="flex flex-col gap-spacebar-small w-full max-w-xl">
           <div className="flex flex-col gap-spacebar-xs">
             <h1 className="text-h1">Log in</h1>
             <p>
@@ -85,7 +86,7 @@ function LoginPage() {
               fake username
             </p>
           </div>
-          <div className="flex flex-col gap-spacebar-xs">
+          <div className="flex flex-col gap-4">
             <input
               type="text"
               placeholder="Type your username..."
@@ -93,6 +94,9 @@ function LoginPage() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
             />
+            {loginError && (
+              <p className="text-meta text-text-secondary">{loginError}</p>
+            )}
             <Button onClick={handleLogin}>Log in</Button>
           </div>
           <div className="flex gap-spacebar-xxs">

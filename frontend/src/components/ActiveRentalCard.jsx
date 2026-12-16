@@ -6,6 +6,8 @@ function ActiveRentalCard({ rental }) {
   const navigate = useNavigate();
 
   function getTimeLeft(dueAt) {
+    if (!dueAt) return "";
+
     const diffMs = new Date(dueAt) - Date.now();
     if (diffMs <= 0) return "Expired";
 
